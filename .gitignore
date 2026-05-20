@@ -1,0 +1,29 @@
+# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration
+.env
+
+# Local logging
+logs/
+*.log
+
+# Caches
+exchange_info_cache.json
+
+# System specific files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+venv/
+.venv/
+build/
+dist/
+*.egg-info/

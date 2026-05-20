@@ -1,0 +1,10 @@
+[2026-05-20 16:29:43] [INFO] [root] Logging initialized. Writing detailed rotating logs to: D:\Downloads\Work\CODING\BS for something good\trading_bot\logs\trading_bot.log
+[2026-05-20 16:29:43] [INFO] [bot.service] Orchestrating Order: symbol=BTCUSDT side=BUY type=MARKET quantity=0.05
+[2026-05-20 16:29:43] [INFO] [bot.service] Fetching fresh exchange info metadata from Binance Futures API...
+[2026-05-20 16:29:43] [DEBUG] [bot.client] Pre-flight dispatch: request_id=122801c7 mode=MOCK method=GET path=/fapi/v1/exchangeInfo params={}
+[2026-05-20 16:29:43] [INFO] [bot.client] Mock Interceptor: request_id=122801c7 mode=MOCK endpoint=/fapi/v1/exchangeInfo latency_ms=85
+[2026-05-20 16:29:43] [DEBUG] [bot.service] Saved fresh exchange metadata cache locally to: D:\Downloads\Work\CODING\BS for something good\trading_bot\exchange_info_cache.json
+[2026-05-20 16:29:43] [DEBUG] [bot.validators] Pre-flight exchange validation passed for request: BTCUSDT
+[2026-05-20 16:29:43] [DEBUG] [bot.client] Pre-flight dispatch: request_id=c47d1f72 mode=MOCK method=POST path=/fapi/v1/order params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.05'}
+[2026-05-20 16:29:43] [INFO] [bot.client] Mock Interceptor: request_id=c47d1f72 mode=MOCK endpoint=/fapi/v1/order latency_ms=85
+[2026-05-20 16:29:43] [INFO] [bot.service] Order successfully processed: status=FILLED order_id=2839813095 executed_qty=0.05
