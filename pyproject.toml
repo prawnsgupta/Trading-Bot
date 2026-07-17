@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
-    {name = "Developer"}
+    {name = "Priyansh Gupta"}
 ]
 dependencies = [
     "requests>=2.31.0",

@@ -1,5 +1,7 @@
 # Production-Grade Binance Futures Trading Bot (USDT-M)
 
+[![CI](https://github.com/prawnsgupta/Trading-Bot/actions/workflows/ci.yml/badge.svg)](https://github.com/prawnsgupta/Trading-Bot/actions/workflows/ci.yml)
+
 A highly resilient, modular, and observable Python trading application designed for placing and managing orders on the Binance Futures Testnet (USDT-M) using a direct REST API connection with persistent HTTP connection pooling and exponential backoff.
 
 ---
@@ -47,7 +49,7 @@ Response Formatter & Logger
 
 ## Design Tradeoffs
 
-- **requests was chosen over async HTTP clients** (like `httpx`/`aiohttp`) to prioritize simplicity and readability for the scope of this assignment.
+- **requests was chosen over async HTTP clients** (like `httpx`/`aiohttp`) to prioritize simplicity and readability for the current scope.
 - **In-memory caching** supplemented by local file caching (`exchange_info_cache.json`) was preferred over persistent database storage (such as Redis or SQLite) to avoid unnecessary complexity and external dependencies.
 - **Mock mode** was implemented directly inside the client layer to ensure deterministic testing without requiring external credentials or mock frameworks.
 - **The architecture favors modularity and maintainability** over aggressive, low-latency sub-millisecond execution optimization.
@@ -252,10 +254,12 @@ python cli.py --mode MOCK --mock-failure insufficient_balance --symbol BTCUSDT -
 
 ## Running Unit Tests
 
-Execute the 10-test suite validating validator boundaries, price quantization rounding, signature hashing, and failure interceptors:
+Execute the 18-test suite validating validator boundaries, price quantization rounding, signature hashing, failure interceptors, and the full place-order pipeline (validation → normalization → mock execution):
 ```bash
 python -m unittest discover -s tests -p "test_*.py"
 ```
+
+The same suite (plus a no-network CLI smoke test) runs in GitHub Actions on every push — see `.github/workflows/ci.yml`.
 
 ---
 
@@ -275,17 +279,17 @@ trading_bot/
     logging_config.py   # Rotating log setup with mask filters
   tests/
     __init__.py
-    test_client.py      # Signing & mock failures unit tests
-    test_validators.py  # Validation boundary unit tests
+    test_client.py           # Signing & mock failures unit tests
+    test_validators.py       # Validation boundary unit tests
+    test_trading_service.py  # Precision normalization & end-to-end pipeline tests
+  .github/workflows/ci.yml   # GitHub Actions CI (unit tests + CLI smoke test)
   cli.py                # Command-line entry point with interactive wizard
   pyproject.toml        # Build & dependency declarations
   requirements.txt      # Core dependency file
   .env.example          # Template environment config
   .gitignore            # Git exclusion definitions
   README.md             # Systems documentation & architecture map
-  logs/                 # Populated log deliverables
-    market_order.log    # Captured log from mock MARKET order execution
-    limit_order.log     # Captured log from mock LIMIT order execution
+  logs/                 # Rotating runtime logs (generated at runtime, git-ignored)
 ```
 
 ---
