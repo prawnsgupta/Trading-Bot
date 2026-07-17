@@ -1,7 +1,0 @@
-[2026-05-20 16:29:46] [INFO] [root] Logging initialized. Writing detailed rotating logs to: D:\Downloads\Work\CODING\BS for something good\trading_bot\logs\trading_bot.log
-[2026-05-20 16:29:46] [DEBUG] [bot.service] Loaded exchange metadata cache from file: D:\Downloads\Work\CODING\BS for something good\trading_bot\exchange_info_cache.json (Age: 3s / Max: 86400s)
-[2026-05-20 16:29:46] [INFO] [bot.service] Orchestrating Order: symbol=BTCUSDT side=SELL type=LIMIT quantity=0.1
-[2026-05-20 16:29:46] [DEBUG] [bot.validators] Pre-flight exchange validation passed for request: BTCUSDT
-[2026-05-20 16:29:46] [DEBUG] [bot.client] Pre-flight dispatch: request_id=e9d7b39a mode=MOCK method=POST path=/fapi/v1/order params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.1', 'price': '68500.0'}
-[2026-05-20 16:29:46] [INFO] [bot.client] Mock Interceptor: request_id=e9d7b39a mode=MOCK endpoint=/fapi/v1/order latency_ms=85
-[2026-05-20 16:29:46] [INFO] [bot.service] Order successfully processed: status=NEW order_id=2205500600 executed_qty=0.0
